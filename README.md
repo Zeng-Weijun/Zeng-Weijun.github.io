@@ -31,7 +31,7 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 
 - 顶栏：名字、分区导航（滚动时高亮当前分区）、中英切换、亮/暗色切换。
 - 左栏（手机上移到顶部）：头像、姓名、身份、研究方向标签、邮箱 / GitHub / 简历 / Google Scholar。
-- 右栏从上到下：关于我 → 动态 → 教育经历 → 实习经历 → 荣誉奖项 → 开源项目（最下面）。
+- 右栏从上到下：关于我 → 动态 → 论文 → 教育经历 → 实习经历 → 荣誉奖项 → 开源项目（最下面）。
 
 「关于我」是 2026-11-28 你自己写的两段，**页面上一字未改**，英文版照它翻译。其余沿用 2026-11-14 的约定：不写实习经历；Coding Agent 项目不放；项目只放带 star 数的公开项目，角色写「主要负责人」。
 
@@ -45,7 +45,6 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 - [ ] **ORCID**（比谷歌学术更值得先办：不用翻墙、不会被同名污染）。注册后链接也加到左栏，并写进 `<head>` 里 JSON-LD 的 `sameAs`。
 - [ ] **简历**：原版 `assets/cv.pdf` 含手机号 15527886718（微信同号）和 163 邮箱，2026-11-28 上线时决定不传，已写进 `.gitignore`。做好不含手机号的公开版后，删掉 `.gitignore` 里那一行，再把左栏的简历链接加回去：
   `<li><a href="assets/cv.pdf"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>简历</a></li>`（英文页写 CV）。
-- [ ] 论文栏（见下文《怎么加内容》）。你一共三篇：MinerU2.5-Pro、MinerU-Diffusion（arXiv 2603.22458，第 4 作者）、SEEK-VAU。
 - [ ] 论文配图（可选，没有图时显示带论文简称的占位块，手机上自动隐藏）
 - [ ] 可选：`assets/cv.pdf` 现在是原版简历，里面有手机号。上线前要换成公开版的话，直接覆盖这个文件
 - [ ] 可选：做一张 1200×630 的链接预览图 `assets/og.png`，再加上 `og:image`
@@ -55,27 +54,8 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 两个页面结构完全一样，改内容时 `index.html` 和 `en.html` 要一起改。
 
 - **动态**：复制 `#news` 里的一个 `<li>`，最新的放最上面。
-- **论文**：页面上现在没有这一栏。要加回来，在 `#news` 后面插一段 `<section id="publications">`，里面放 `<ol class="papers">` 和下面这样的 `<li class="paper">`，再把 `<a href="#publications">论文</a>` 加进顶栏导航。
-
-  ```html
-  <li class="paper is-highlight">
-    <div class="thumb" aria-hidden="true">
-      <span class="thumb-venue">NeurIPS 2026</span>
-      <span class="thumb-text">MinerU2.5-Pro</span>
-    </div>
-    <div class="paper-body">
-      <h3 class="paper-title" lang="en"><a href="…">论文标题</a></h3>
-      <p class="authors" lang="en">作者，自己的名字包 <span class="me">…</span></p>
-      <p class="venue-line"><span>NeurIPS 2026</span><span class="badge">Spotlight</span></p>
-      <div class="actions">
-        <a class="btn" href="…">arXiv</a>
-        <details class="bibtex"><summary class="btn">BibTeX</summary><pre lang="en">…</pre></details>
-      </div>
-    </div>
-  </li>
-  ```
-
-  - 你的名字用 `<span class="me">` 包起来会加粗；共同一作在名字后面加 `*`。
+- **论文**：复制 `#publications` 里的一个 `<li class="paper">`。
+  - 你的名字用 `<span class="me">` 包起来会加粗；共同一作在名字后面加 `*`（三篇里只有 MinerU2.5-Pro 有）。
   - `.venue-line` 写会议和年份；Spotlight / Oral 之类写成 `<span class="badge">Spotlight</span>`，同时给 `<li>` 加上 `is-highlight`，整张卡片会浅色高亮。
   - 配图：放到 `assets/papers/`（建议 16:10、宽 800px 左右），在 `.thumb` 里加一行 `<img src="assets/papers/xxx.png" alt="">`，图会盖住占位块；`.thumb-venue` 是左上角的会议角标。
   - 按钮：`<a class="btn" href="…">arXiv</a>`，用不到的直接删。BibTeX 放在 `<details class="bibtex">` 里。
@@ -92,7 +72,11 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 ## 内容来源和核实
 
 - MinerU2.5-Pro：会议版标题、作者顺序和 Spotlight 来自 NeurIPS 2026 官方录用数据。arXiv 2604.04771 首页上前 12 位作者标了同等贡献，其中包括你（第 9 位）。BibTeX 用的是 arXiv 版的元数据。
-- **论文那一栏 2026-11-28 整个撤掉了**（先撤 SEEK-VAU，再撤整栏），动态里的「两篇论文」也改成只说 MinerU2.5-Pro 的 Spotlight。论文卡片的样式（`.paper` / `.thumb` / `.badge` 等）还留在 `style.css` 里，要加回来照下面《怎么加内容》里的 markup 写一段就行；旧版页面在 `~/Zeng-Weijun.github.io-v2-backup/`。
+- 论文一共三篇，2026-11-28 全部用 arXiv API 核过作者顺序和录用状态：
+  - **MinerU2.5-Pro**（arXiv 2604.04771 v2）43 位作者，你第 9 位，前 12 位标同等贡献；NeurIPS 2026 **Spotlight**（OpenReview JfJ4tqahba）。
+  - **SEEK-VAU**（arXiv 2611.04554）5 位作者，你第 2 位，无同等贡献；arXiv 注释写明 "Accepted at NeurIPS 2026 (main conference track)"（OpenReview UzdlnV0B2v）。
+  - **MinerU-Diffusion**（arXiv 2603.22458）6 位作者，你第 4 位；arXiv 上**没有录用注释**，所以页面上标的是「arXiv 预印本」。等录用了把 `.venue-line` 和 `.thumb-venue` 改成会议名就行。这篇是 11-28 用 arXiv API 查作者顺序时才发现的，之前每一版主页都漏了。
+  - 动态里 11-28 一度改成只说 MinerU2.5-Pro 的 Spotlight（当时论文栏撤掉了），现在论文栏回来了，这句没再动。
 - 本科那行原来写了「排名前 5%」，2026-11-28 按你的要求去掉了。
 - 实习经历：上海人工智能实验室，2025.12 – 至今，职位写的是「实习生」。2026-11-14 你说过不写实习，11-28 改成要写。
 - 开源项目两张卡片：MinerU（2026-11-28 有 84,451 个 star）和 OmniDocBench v1.6（2,198 个 star），语言都是 Python。
