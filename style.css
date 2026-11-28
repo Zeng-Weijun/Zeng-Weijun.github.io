@@ -1,0 +1,884 @@
+/* ============================================================
+   曾位俊 · Weijun Zeng — personal homepage (v3)
+
+   Layout follows the common academic-homepage pattern: a sticky
+   profile column on the left and sections on the right. Papers
+   are cards with a thumbnail slot; open-source projects are
+   GitHub-style repository cards with live star counts.
+
+   Type: Space Grotesk (display) / Inter Tight (body) / JetBrains
+   Mono (labels), self-hosted Latin subsets. CJK text falls through
+   to the system face (PingFang, YaHei, Noto Sans CJK).
+   ============================================================ */
+
+/* Self-hosted, latin subset only: fonts.googleapis.com does not load from
+   mainland China. CJK text falls through to the system stack by design. */
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(fonts/inter-tight.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/jetbrains-mono.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonts/space-grotesk.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg:          #FAF9F6;
+  --card:        #FFFFFF;
+  --surface:     #F2F0EB;
+  --ink:         #16161A;
+  --ink-2:       #3E3D42;
+  --ink-3:       #6B6964;
+  --line:        #E4E1DA;
+  --accent:      #B23E24;
+  --accent-ink:  #FFFFFF;
+  --accent-soft: rgba(178, 62, 36, 0.08);
+  --mark:        #FBF3E2;   /* highlighted paper (Spotlight, Oral, …) */
+  --mark-edge:   #EEDCB8;
+  --todo:        rgba(232, 170, 20, 0.22);
+  --todo-edge:   #C08A10;
+
+  --f-display: "Space Grotesk", "Inter Tight", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --f-body:    "Inter Tight", -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --f-mono:    "JetBrains Mono", "SF Mono", Menlo, Consolas, ui-monospace, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
+  --f-cjk:     "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+
+  --wide:   1080px;
+  --side:   232px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --topbar: 60px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:          #0B0B0D;
+    --card:        #121215;
+    --surface:     #18181C;
+    --ink:         #F4F2EE;
+    --ink-2:       #C6C3BD;
+    --ink-3:       #8D8A84;
+    --line:        #26262C;
+    --accent:      #E0623F;
+    --accent-ink:  #0B0B0D;
+    --accent-soft: rgba(224, 98, 63, 0.13);
+    --mark:        rgba(232, 168, 72, 0.07);
+    --mark-edge:   rgba(232, 168, 72, 0.26);
+    --todo:        rgba(240, 185, 50, 0.18);
+    --todo-edge:   #D9A53A;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:          #0B0B0D;
+  --card:        #121215;
+  --surface:     #18181C;
+  --ink:         #F4F2EE;
+  --ink-2:       #C6C3BD;
+  --ink-3:       #8D8A84;
+  --line:        #26262C;
+  --accent:      #E0623F;
+  --accent-ink:  #0B0B0D;
+  --accent-soft: rgba(224, 98, 63, 0.13);
+  --mark:        rgba(232, 168, 72, 0.07);
+  --mark-edge:   rgba(232, 168, 72, 0.26);
+  --todo:        rgba(240, 185, 50, 0.18);
+  --todo-edge:   #D9A53A;
+  color-scheme: dark;
+}
+
+/* ── base ────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar) + 20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, figure, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+/* No italic face ships, so nothing is set in italic. */
+em, i { font-style: normal; }
+b, strong { font-weight: 600; }
+
+/* Avoid one-character last lines, common in Chinese paragraphs. */
+p, li { text-wrap: pretty; }
+
+/* Keeps a hyphenated name such as "MinerU2.5-Pro" or "EC-Final" on one line. */
+.nw { white-space: nowrap; }
+
+a { color: var(--accent); text-decoration: none; }
+
+/* Hover rules are gated to real pointers so a tap does not latch them. */
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+svg.i {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+svg.i.solid { fill: currentColor; stroke: none; }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: var(--gutter);
+  top: 12px;
+  z-index: 30;
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* ── draft note: shown only while a placeholder remains ─── */
+
+.draft-note {
+  display: none;
+  padding: 8px var(--gutter);
+  background: var(--todo);
+  color: var(--ink-2);
+  font: 500 12.5px/1.5 var(--f-mono);
+  text-align: center;
+}
+
+body:has(.todo) .draft-note { display: block; }
+
+.todo {
+  background: var(--todo);
+  box-shadow: inset 0 -1px 0 var(--todo-edge);
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── top bar ─────────────────────────────────────────────── */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--wide);
+  height: var(--topbar);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 15px/1 var(--f-display);
+  color: var(--ink);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 700 11px/1 var(--f-mono);
+  letter-spacing: -0.02em;
+}
+
+html:lang(zh) .brand { font-family: var(--f-cjk); letter-spacing: 0.06em; }
+
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover { text-decoration: none; }
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav {
+  display: flex;
+  gap: 2px;
+}
+
+.nav a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font: 500 14px/1 var(--f-body);
+  color: var(--ink-3);
+}
+
+html:lang(zh) .nav a { letter-spacing: 0.04em; }
+
+.nav a[aria-current] {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover { color: var(--ink); text-decoration: none; }
+}
+
+.switches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The language link sits beside the theme button and matches its frame. */
+.lang,
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.lang {
+  padding: 0 8px;
+  font: 600 11.5px/1 var(--f-mono);
+  letter-spacing: 0.04em;
+}
+
+.lang:lang(zh) { font-size: 12.5px; letter-spacing: 0; }
+
+.theme-toggle {
+  width: 32px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .lang:hover,
+  .theme-toggle:hover {
+    color: var(--ink);
+    border-color: var(--ink-3);
+    text-decoration: none;
+  }
+}
+
+.icon-sun { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-sun  { display: block; }
+  :root:not([data-theme="light"]) .icon-moon { display: none; }
+}
+
+:root[data-theme="dark"] .icon-sun  { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+
+/* ── page layout: profile column + content ───────────────── */
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding: 48px var(--gutter) 0;
+}
+
+/* ── profile ─────────────────────────────────────────────── */
+
+.profile {
+  position: sticky;
+  top: calc(var(--topbar) + 36px);
+}
+
+.avatar {
+  width: 184px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.ident { margin-top: 22px; }
+
+.name {
+  font: 600 30px/1.15 var(--f-display);
+  letter-spacing: -0.015em;
+}
+
+html:lang(zh) .name {
+  font-family: var(--f-cjk);
+  letter-spacing: 0.08em;
+}
+
+.name-alt {
+  margin-top: 6px;
+  font: 500 15px/1.4 var(--f-display);
+  color: var(--ink-3);
+}
+
+.name-alt:lang(zh) {
+  font-family: var(--f-cjk);
+  letter-spacing: 0.1em;
+}
+
+.role {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* One position per line, so a wrap never splits "role · place". */
+.role span { display: block; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tags li {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 500 12px/1.5 var(--f-body);
+}
+
+.contact {
+  display: grid;
+  gap: 9px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+}
+
+.contact a,
+.contact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.contact svg { color: var(--ink-3); }
+
+@media (hover: hover) and (pointer: fine) {
+  .contact a:hover,
+  .contact a:hover svg {
+    color: var(--accent);
+    text-decoration: none;
+  }
+}
+
+/* ── content sections ────────────────────────────────────── */
+
+.content { min-width: 0; }
+
+.content > section + section { margin-top: 60px; }
+
+.sec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font: 600 21px/1.25 var(--f-display);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.sec::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+html:lang(zh) .sec {
+  font-family: var(--f-cjk);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+}
+
+.sec-note {
+  margin-left: auto;
+  font: 400 13px/1.4 var(--f-body);
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+
+.bio {
+  max-width: 66ch;
+  font-size: 16.5px;
+  color: var(--ink-2);
+}
+
+.bio p + p { margin-top: 12px; }
+
+/* News, education and honours share one row: date left, text right. */
+.rows > li {
+  display: grid;
+  /* Wide enough for the longest date, "2025.12 – Present", on one line. */
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding-block: 7px;
+}
+
+.rows time,
+.rows .when {
+  font: 500 13px/1.6 var(--f-mono);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.rows p { color: var(--ink-2); }
+.rows b { color: var(--ink); }
+
+/* A quieter second line under a row. */
+.sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 11px/1.7 var(--f-mono);
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+/* ── papers ──────────────────────────────────────────────── */
+
+.papers {
+  display: grid;
+  gap: 12px;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 22px;
+  margin-inline: -16px;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+/* Spotlight / Oral / best-paper entries get a tinted card. */
+.paper.is-highlight {
+  background: var(--mark);
+  box-shadow: inset 0 0 0 1px var(--mark-edge);
+}
+
+/* Thumbnail slot. Without an <img> it shows the short name on a dotted
+   tile; with one, the image covers the tile. */
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--card);
+  background-image: radial-gradient(var(--line) 1px, transparent 1.2px);
+  background-size: 12px 12px;
+}
+
+.thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--card);
+}
+
+.thumb-venue {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 10.5px/1.5 var(--f-mono);
+  letter-spacing: 0.03em;
+}
+
+.thumb-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 30px 14px 14px;
+  text-align: center;
+  font: 600 17px/1.2 var(--f-display);
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+
+.paper-title {
+  font: 600 16.5px/1.45 var(--f-body);
+  color: var(--ink);
+}
+
+.paper-title a { color: inherit; }
+
+.authors {
+  margin-top: 5px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.me {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.venue-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  font: 600 13px/1.5 var(--f-mono);
+  color: var(--ink-2);
+}
+
+.badge {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 10.5px/1.6 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 27px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink-2);
+  font: 500 12.5px/1 var(--f-mono);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn svg.i { width: 13px; height: 13px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+  }
+}
+
+/* Live GitHub star count inside a button or a repo card. */
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn .stars {
+  margin-left: 2px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+
+.stars svg.i { width: 12px; height: 12px; color: #D9A21B; }
+
+/* Block-level, so the <details> box is exactly as tall as its button. */
+.bibtex summary.btn {
+  display: flex;
+  width: max-content;
+  list-style: none;
+}
+
+.bibtex summary::-webkit-details-marker { display: none; }
+
+.bibtex[open] { flex-basis: 100%; }
+
+.bibtex pre {
+  margin: 10px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font: 12px/1.6 var(--f-mono);
+  color: var(--ink-2);
+}
+
+.note {
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+/* ── open-source projects: GitHub-style repo cards ───────── */
+
+.repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.repo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.repo-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px/1.4 var(--f-body);
+}
+
+.repo-head > svg { color: var(--ink-3); }
+
+.repo-owner { font-weight: 400; }
+
+.repo-ver {
+  margin-left: auto;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 500 11px/1.7 var(--f-mono);
+  color: var(--ink-3);
+}
+
+.repo-role {
+  font: 500 12.5px/1.5 var(--f-mono);
+  color: var(--ink-3);
+}
+
+html:lang(zh) .repo-role { font-family: var(--f-body); font-size: 13px; }
+
+.repo-desc {
+  flex: 1;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 6px;
+  font: 500 12.5px/1.5 var(--f-mono);
+  color: var(--ink-3);
+}
+
+.repo-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3572A5;   /* GitHub's Python colour */
+}
+
+/* ── footer ──────────────────────────────────────────────── */
+
+.foot {
+  margin-top: 80px;
+  padding: 22px 0 40px;
+  border-top: 1px solid var(--line);
+  font: 500 12px/1.6 var(--f-mono);
+  color: var(--ink-3);
+}
+
+html:lang(zh) .foot { font-size: 12.5px; }
+
+/* ── Chinese page ────────────────────────────────────────── */
+
+html:lang(zh) body { line-height: 1.8; }
+
+/* ── medium screens: profile moves on top ────────────────── */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 28px;
+  }
+
+  .profile {
+    position: static;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: center;
+  }
+
+  .avatar {
+    width: 104px;
+    padding: 4px;
+  }
+
+  .ident { margin-top: 0; }
+  .name { font-size: 26px; }
+
+  .tags,
+  .contact { grid-column: 1 / -1; }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav { display: none; }
+}
+
+/* ── phones ──────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .content > section + section { margin-top: 48px; }
+
+  .rows > li {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 8px;
+  }
+
+  .paper {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-inline: -12px;
+    padding: 14px 12px;
+  }
+
+  /* An empty placeholder tile adds nothing on a phone; a real figure stays. */
+  .thumb:not(:has(img)) { display: none; }
+}

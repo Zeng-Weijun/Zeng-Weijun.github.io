@@ -1,0 +1,110 @@
+# Zeng-Weijun.github.io
+
+个人主页，上线后的地址是 <https://zeng-weijun.github.io/>（GitHub Pages）。
+
+手写静态页：没有构建步骤，也没有依赖，仓库里的文件就是线上的文件。
+
+```
+index.html            中文版，默认首页
+en.html               英文版（右上角 EN / 中文 按钮互相切换）
+style.css             全部样式（亮色/暗色、手机适配、中文排版）
+favicon.svg           浏览器标签页图标
+assets/portrait.jpg   头像（640×640 正方形，不含照片元数据）
+assets/cv.pdf         简历（目前是 2026-08-18 那份原版 PDF）
+assets/papers/        论文配图（还没有；加图时新建这个目录）
+fonts/                自托管字体（只含拉丁字符）
+.nojekyll             关闭 Jekyll，文件原样发布
+```
+
+## 本地预览
+
+```bash
+cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
+# 打开 http://localhost:8000/ ；改了 CSS 没生效就 Cmd+Shift+R 强制刷新
+```
+
+直接双击打开 `index.html` 也行，字体、切换按钮和 star 数刷新都正常。
+
+## 页面结构（v3，2026-11-28）
+
+版式参照了几个常见的学术主页：Jon Barron 的论文卡片和重点论文高亮、AcadHomepage 的左侧个人信息栏、Xingyao Wang 的按钮式链接和 star 数。
+
+- 顶栏：名字、分区导航（滚动时高亮当前分区）、中英切换、亮/暗色切换。
+- 左栏（手机上移到顶部）：头像、姓名、身份、研究方向标签、邮箱 / GitHub / 简历 / Google Scholar。
+- 右栏从上到下：关于我 → 动态 → 教育经历 → 实习经历 → 荣誉奖项 → 开源项目（最下面）。
+
+「关于我」是 2026-11-28 你自己写的两段，**页面上一字未改**，英文版照它翻译。其余沿用 2026-11-14 的约定：不写实习经历；Coding Agent 项目不放；项目只放带 star 数的公开项目，角色写「主要负责人」。
+
+上一版（v2，单栏极简版）备份在 `~/Zeng-Weijun.github.io-v2-backup/`。
+
+## 待补
+
+页面上黄色高亮的是占位，`grep -n 'class="todo"' index.html en.html` 能列出全部位置；全部替换完，页面顶部的「草稿」提示会自动消失。
+
+- [ ] Google Scholar 链接（左栏）。OpenReview 个人页也可以照样加一行。
+- [ ] 论文配图（可选，没有图时显示带论文简称的占位块，手机上自动隐藏）
+- [ ] 可选：`assets/cv.pdf` 现在是原版简历，里面有手机号。上线前要换成公开版的话，直接覆盖这个文件
+- [ ] 可选：做一张 1200×630 的链接预览图 `assets/og.png`，再加上 `og:image`
+
+## 怎么加内容
+
+两个页面结构完全一样，改内容时 `index.html` 和 `en.html` 要一起改。
+
+- **动态**：复制 `#news` 里的一个 `<li>`，最新的放最上面。
+- **论文**：页面上现在没有这一栏。要加回来，在 `#news` 后面插一段 `<section id="publications">`，里面放 `<ol class="papers">` 和下面这样的 `<li class="paper">`，再把 `<a href="#publications">论文</a>` 加进顶栏导航。
+
+  ```html
+  <li class="paper is-highlight">
+    <div class="thumb" aria-hidden="true">
+      <span class="thumb-venue">NeurIPS 2026</span>
+      <span class="thumb-text">MinerU2.5-Pro</span>
+    </div>
+    <div class="paper-body">
+      <h3 class="paper-title" lang="en"><a href="…">论文标题</a></h3>
+      <p class="authors" lang="en">作者，自己的名字包 <span class="me">…</span></p>
+      <p class="venue-line"><span>NeurIPS 2026</span><span class="badge">Spotlight</span></p>
+      <div class="actions">
+        <a class="btn" href="…">arXiv</a>
+        <details class="bibtex"><summary class="btn">BibTeX</summary><pre lang="en">…</pre></details>
+      </div>
+    </div>
+  </li>
+  ```
+
+  - 你的名字用 `<span class="me">` 包起来会加粗；共同一作在名字后面加 `*`。
+  - `.venue-line` 写会议和年份；Spotlight / Oral 之类写成 `<span class="badge">Spotlight</span>`，同时给 `<li>` 加上 `is-highlight`，整张卡片会浅色高亮。
+  - 配图：放到 `assets/papers/`（建议 16:10、宽 800px 左右），在 `.thumb` 里加一行 `<img src="assets/papers/xxx.png" alt="">`，图会盖住占位块；`.thumb-venue` 是左上角的会议角标。
+  - 按钮：`<a class="btn" href="…">arXiv</a>`，用不到的直接删。BibTeX 放在 `<details class="bibtex">` 里。
+- **开源项目**：复制 `#projects` 里的一个 `<li class="repo">`，改仓库名、链接、角色和一句话简介。
+- **GitHub star 数**：`<span class="stars" data-repo="owner/name">` 里写的是兜底值；页面打开时会调用 GitHub API 换成最新值，失败就保持兜底值。论文的「代码」按钮也可以这样带 star 数。
+- **教育、荣誉**：复制一个 `<li>`。左边 `.when` 写时间，第二行小字用 `<span class="sub">`。
+- **头像**：裁成正方形（640×640 就够），直接覆盖 `assets/portrait.jpg`。手机拍的原图先去掉 EXIF，里面可能带 GPS 位置。
+- **图标**：页面开头的 `<symbol>` 里有邮箱、GitHub、简历、Scholar、星标、仓库六个，用 `<svg class="i"><use href="#i-mail"/></svg>` 引用。
+
+中文页的两条排版约定：
+- 数字和单位之间用 `&nbsp;`，比如 `3&nbsp;倍`，这样数字和单位不会被拆到两行。
+- 带连字符的名字用 `<span class="nw">` 包起来，比如 `<span class="nw">MinerU2.5-Pro</span>`、`<span class="nw">EC-Final</span>`，避免在连字符处换行。
+
+## 内容来源和核实
+
+- MinerU2.5-Pro：会议版标题、作者顺序和 Spotlight 来自 NeurIPS 2026 官方录用数据。arXiv 2604.04771 首页上前 12 位作者标了同等贡献，其中包括你（第 9 位）。BibTeX 用的是 arXiv 版的元数据。
+- **论文那一栏 2026-11-28 整个撤掉了**（先撤 SEEK-VAU，再撤整栏），动态里的「两篇论文」也改成只说 MinerU2.5-Pro 的 Spotlight。论文卡片的样式（`.paper` / `.thumb` / `.badge` 等）还留在 `style.css` 里，要加回来照下面《怎么加内容》里的 markup 写一段就行；旧版页面在 `~/Zeng-Weijun.github.io-v2-backup/`。
+- 本科那行原来写了「排名前 5%」，2026-11-28 按你的要求去掉了。
+- 实习经历：上海人工智能实验室，2025.12 – 至今，职位写的是「实习生」。2026-11-14 你说过不写实习，11-28 改成要写。
+- 开源项目两张卡片：MinerU（2026-11-28 有 84,451 个 star）和 OmniDocBench v1.6（2,198 个 star），语言都是 Python。
+- 角色：OmniDocBench 写「主要负责人」，是 2026-11-14 你定的。MinerU 写的是「MinerU2.5-Pro 共同一作」——因为 GitHub 上 `opendatalab/MinerU` 没有你的提交（OmniDocBench 有 2 条），写「主要负责人」对不上公开记录；共同一作则有 arXiv 2604.04771 为据。你在 MinerU 上具体负责哪块，告诉我再改。
+- 「关于我」用你自己写的那两段，**只讲主旨，不写项目名，也不写实现细节**。内容对应 Repo2Env（环境构建）和 LOOM（通用数据管线），但页面上不出现这两个名字。论文摘要里蓝色 `\slot` 的数字（约 1000 个环境、约 1000 道题、提升约 5 个点）都是预估，不要写上主页。
+
+## 字体
+
+正文用 Inter Tight，名字用 Space Grotesk，标签用 JetBrains Mono，都是 SIL OFL 授权。字体文件取自 <https://empiriaai.github.io/>。
+
+字体文件放在仓库里，没有链接 Google Fonts，因为 `fonts.googleapis.com` 在大陆加载不了。字体只含拉丁字符，中文用系统字体（苹方、微软雅黑等）。
+
+## 上线
+
+1. 在 GitHub 新建**公开**仓库 `Zeng-Weijun.github.io`。免费账号的 Pages 只支持公开仓库。
+2. 提交时用已经绑定到账号的邮箱（比如 `199615918+Zeng-Weijun@users.noreply.github.com`），否则提交会记到别人名下。
+3. 把这个目录推到默认分支 `main`。
+4. 到仓库的 Settings → Pages，确认 Source 是 "Deploy from a branch"，分支 `main`，目录 `/ (root)`。
+5. 一两分钟后打开 <https://zeng-weijun.github.io/>。

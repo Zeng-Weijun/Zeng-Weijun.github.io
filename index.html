@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>曾位俊 · Weijun Zeng</title>
+  <meta name="description" content="曾位俊，北京大学人工智能专业硕士在读，本科毕业于华中师范大学。研究方向为基座模型 Agentic Foundation Model，近期聚焦通用的基座模型数据系统设计。">
+  <meta name="author" content="曾位俊">
+  <link rel="canonical" href="https://zeng-weijun.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://zeng-weijun.github.io/">
+  <link rel="alternate" hreflang="en" href="https://zeng-weijun.github.io/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://zeng-weijun.github.io/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="曾位俊 · Weijun Zeng">
+  <meta property="og:description" content="北京大学人工智能硕士在读，研究方向为基座模型 Agentic Foundation Model。">
+  <meta property="og:url" content="https://zeng-weijun.github.io/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <!-- TODO og:image：1200×630 的 PNG（比如 assets/og.png），用于链接预览 -->
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // 选过的亮/暗色在首次绘制前生效；没选过就跟随系统。
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "曾位俊",
+    "alternateName": "Weijun Zeng",
+    "url": "https://zeng-weijun.github.io/",
+    "image": "https://zeng-weijun.github.io/assets/portrait.jpg",
+    "email": "mailto:zengweijun26@stu.pku.edu.cn",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "北京大学" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "华中师范大学" },
+    "sameAs": ["https://github.com/Zeng-Weijun"]
+  }
+  </script>
+</head>
+<body>
+  <!-- 图标：页面里用 <svg class="i"><use href="#i-mail"/></svg> 引用 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 6.8 8.2 6.2 8.2-6.2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8v4c0 1.2 2.5 2.7 5.5 2.7s5.5-1.5 5.5-2.7v-4M21.5 9.5v5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></symbol>
+    <symbol id="i-repo" viewBox="0 0 24 24"><path d="M5 18.5V5.5A2.5 2.5 0 0 1 7.5 3H19v13H7.5A2.5 2.5 0 0 0 5 18.5zm0 0A2.5 2.5 0 0 0 7.5 21H19v-5"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">跳到正文</a>
+  <p class="draft-note">草稿 · 高亮处是占位，全部替换后这条提示会自动消失</p>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">WZ</span>曾位俊</a>
+      <div class="tools">
+        <nav class="nav" aria-label="页面导航">
+          <a href="#about">关于</a>
+          <a href="#news">动态</a>
+          <a href="#education">教育</a>
+          <a href="#experience">实习</a>
+          <a href="#honors">荣誉</a>
+          <a href="#projects">项目</a>
+        </nav>
+        <div class="switches">
+          <a class="lang" href="en.html" hreflang="en" lang="en" title="English version">EN</a>
+          <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden>
+            <svg class="i icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="i icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="profile" aria-label="个人信息">
+      <!-- 正方形 640×640 JPEG，不含照片元数据。要换头像，直接覆盖 assets/portrait.jpg。 -->
+      <figure class="avatar"><img src="assets/portrait.jpg" alt="曾位俊的照片" width="640" height="640"></figure>
+      <div class="ident">
+        <h1 class="name">曾位俊</h1>
+        <p class="name-alt" lang="en">Weijun Zeng</p>
+        <p class="role">北京大学 · 人工智能硕士在读</p>
+      </div>
+      <ul class="tags" aria-label="研究方向">
+        <li>基座模型</li>
+        <li>数据系统</li>
+        <li>环境构建</li>
+      </ul>
+      <ul class="contact" aria-label="联系方式">
+        <li><a href="mailto:zengweijun26@stu.pku.edu.cn"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>邮箱</a></li>
+        <li><a href="https://github.com/Zeng-Weijun"><svg class="i solid" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+        <!-- 有了 Google Scholar 主页后换成：<a href="https://scholar.google.com/citations?user=…">…Google Scholar</a> -->
+        <li><span class="todo"><svg class="i" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</span></li>
+      </ul>
+    </aside>
+
+    <main class="content" id="main">
+
+      <section id="about" aria-labelledby="about-title">
+        <h2 class="sec" id="about-title">关于我</h2>
+        <div class="bio">
+          <p>我现在硕士就读于北京大学人工智能专业，本科毕业于华中师范大学。</p>
+          <p>我的主要研究方向在于基座模型 <span class="nw" lang="en">Agentic Foundation Model</span>。我近期的工作聚焦于通用的基座模型数据系统设计，主要包括端到端的环境构建和批量的通用数据管线系统设计。</p>
+        </div>
+      </section>
+
+      <section id="news" aria-labelledby="news-title">
+        <h2 class="sec" id="news-title">动态</h2>
+        <!-- 新的放最上面 -->
+        <ul class="rows">
+          <li><time datetime="2026-09">2026.09</time><p><span class="nw">MinerU2.5-Pro</span> 被 NeurIPS 2026 录用为 Spotlight。</p></li>
+          <li><time datetime="2026-09">2026.09</time><p>进入北京大学软件与微电子学院，攻读人工智能硕士。</p></li>
+          <li><time datetime="2026-04">2026.04</time><p>发布 OmniDocBench v1.6，<span class="nw">MinerU2.5-Pro</span> 技术报告同期上线 arXiv。</p></li>
+        </ul>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <h2 class="sec" id="education-title">教育经历</h2>
+        <ul class="rows">
+          <li><span class="when">2026 – 2029</span><p><b>北京大学</b> · 人工智能硕士<span class="sub">软件与微电子学院</span></p></li>
+          <li><span class="when">2022 – 2026</span><p><b>华中师范大学</b> · 计算机科学与技术本科<span class="sub">计算机学院</span></p></li>
+        </ul>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 class="sec" id="experience-title">实习经历</h2>
+        <ul class="rows">
+          <li><span class="when">2025.12 – 至今</span><p><b>上海人工智能实验室</b> · 研究实习生</p></li>
+        </ul>
+      </section>
+
+      <section id="honors" aria-labelledby="honors-title">
+        <h2 class="sec" id="honors-title">荣誉奖项</h2>
+        <ul class="rows">
+          <li><span class="when">2024.12</span><p><b>ICPC 国际大学生程序设计竞赛亚洲区决赛（<span class="nw">EC-Final</span>）银奖</b><span class="sub">零基础训练一年，以两人队伍参加三人赛制的比赛获奖。</span></p></li>
+          <li><span class="when">本科期间</span><p><b>华大卓越人才奖学金</b><span class="sub">本科学校最高的社会奖学金，每年全校仅一名本科生获得。</span></p></li>
+        </ul>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 class="sec" id="projects-title">开源项目</h2>
+        <!-- 新增项目：复制一个 <li class="repo">；.stars 的 data-repo 写 owner/name，star 数会自动更新 -->
+        <ul class="repos">
+          <li class="repo">
+            <p class="repo-head"><svg class="i" aria-hidden="true"><use href="#i-repo"/></svg><a href="https://github.com/opendatalab/MinerU"><span class="repo-owner">opendatalab/</span>MinerU</a></p>
+            <p class="repo-role"><span class="nw">MinerU2.5-Pro</span> 共同一作</p>
+            <p class="repo-desc">把 PDF、Office 等复杂文档解析成适合大模型直接使用的 Markdown / JSON。</p>
+            <p class="repo-meta"><span><span class="lang-dot" aria-hidden="true"></span>Python</span><span class="stars" data-repo="opendatalab/MinerU" title="GitHub stars"><svg class="i solid" aria-hidden="true"><use href="#i-star"/></svg><span class="n">84.5k</span></span></p>
+          </li>
+          <li class="repo">
+            <p class="repo-head"><svg class="i" aria-hidden="true"><use href="#i-repo"/></svg><a href="https://github.com/opendatalab/OmniDocBench"><span class="repo-owner">opendatalab/</span>OmniDocBench</a><span class="repo-ver">v1.6</span></p>
+            <p class="repo-role">主要负责人</p>
+            <p class="repo-desc">多模态 OCR / 文档解析领域最主流的综合评测基准之一，新一代基座模型发布时普遍会报告它的成绩。</p>
+            <p class="repo-meta"><span><span class="lang-dot" aria-hidden="true"></span>Python</span><span class="stars" data-repo="opendatalab/OmniDocBench" title="GitHub stars"><svg class="i solid" aria-hidden="true"><use href="#i-star"/></svg><span class="n">2.2k</span></span></p>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="foot">
+        <p>© 2026 曾位俊 · <time datetime="2026-11">2026.11</time> 更新</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // 亮/暗色切换
+    (function () {
+      var root = document.documentElement;
+      var button = document.querySelector('.theme-toggle');
+      var dark = window.matchMedia('(prefers-color-scheme: dark)');
+      function theme() { return root.dataset.theme || (dark.matches ? 'dark' : 'light'); }
+      function sync() { button.setAttribute('aria-pressed', String(theme() === 'dark')); }
+      button.hidden = false;
+      sync();
+      dark.addEventListener('change', sync);
+      button.addEventListener('click', function () {
+        var next = theme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+
+    // 导航高亮当前所在的分区：标题滚过顶栏下方那条线的最后一个分区；滚到底时取最后一个。
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+      var pairs = links.map(function (a) { return [a, document.getElementById(a.getAttribute('href').slice(1))]; })
+                       .filter(function (p) { return p[1]; });
+      if (!pairs.length) return;
+      var queued = false, pinned = null;
+      function update() {
+        queued = false;
+        var line = 140, current = pairs[0];
+        pairs.forEach(function (p) { if (p[1].getBoundingClientRect().top <= line) current = p; });
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        if (max > 2 && window.scrollY >= max - 2) current = pairs[pairs.length - 1];
+        if (pinned) current = pinned;
+        pairs.forEach(function (p) {
+          if (p === current) p[0].setAttribute('aria-current', 'location');
+          else p[0].removeAttribute('aria-current');
+        });
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+      // A clicked link stays highlighted until the reader scrolls by hand: near the end of the
+      // page a short section can never reach the line, and would otherwise lose to the last one.
+      pairs.forEach(function (p) { p[0].addEventListener('click', function () { pinned = p; queue(); }); });
+      ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { pinned = null; }, { passive: true }); });
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      update();
+    })();
+
+    // GitHub star 数：页面上写的是兜底值，打开时用 GitHub API 换成最新值，失败就保持原样。
+    (function () {
+      if (!window.fetch) return;
+      var byRepo = {};
+      document.querySelectorAll('[data-repo]').forEach(function (el) {
+        (byRepo[el.dataset.repo] = byRepo[el.dataset.repo] || []).push(el);
+      });
+      function fmt(n) { return n >= 1000 ? (Math.round(n / 100) / 10).toFixed(1).replace(/\.0$/, '') + 'k' : String(n); }
+      Object.keys(byRepo).forEach(function (repo) {
+        fetch('https://api.github.com/repos/' + repo)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || typeof d.stargazers_count !== 'number') return;
+            byRepo[repo].forEach(function (el) {
+              var n = el.querySelector('.n');
+              if (n) n.textContent = fmt(d.stargazers_count);
+              el.title = d.stargazers_count.toLocaleString() + ' GitHub stars';
+            });
+          })
+          .catch(function () {});
+      });
+    })();
+  </script>
+</body>
+</html>
