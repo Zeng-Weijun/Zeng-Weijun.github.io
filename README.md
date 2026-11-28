@@ -31,7 +31,8 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 
 - 顶栏：名字、分区导航（滚动时高亮当前分区）、中英切换、亮/暗色切换。
 - 左栏（手机上移到顶部）：头像、姓名、身份、研究方向标签、邮箱 / GitHub / 简历 / Google Scholar。
-- 右栏从上到下：关于我 → 动态 → 论文 → 教育经历 → 实习经历 → 荣誉奖项 → 开源项目（最下面）。
+- 右栏从上到下：关于我 → 动态 → 教育经历 → 实习经历 → 荣誉奖项 → 开源项目（最下面）。
+- **页面上没有论文栏**（2026-11-28 你最终决定不放）。样式（`.paper` / `.thumb` / `.badge`）还留在 `style.css` 里，要加回来见下文《怎么加内容》，三篇的完整信息见《内容来源和核实》。
 
 「关于我」是 2026-11-28 你自己写的两段，**页面上一字未改**，英文版照它翻译。其余沿用 2026-11-14 的约定：不写实习经历；Coding Agent 项目不放；项目只放带 star 数的公开项目，角色写「主要负责人」。
 
@@ -54,7 +55,7 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 两个页面结构完全一样，改内容时 `index.html` 和 `en.html` 要一起改。
 
 - **动态**：复制 `#news` 里的一个 `<li>`，最新的放最上面。
-- **论文**：复制 `#publications` 里的一个 `<li class="paper">`。
+- **论文**：页面上现在没有这一栏。要加回来，在 `#news` 之后、`#education` 之前插一段 `<section id="publications">`，里面放 `<ol class="papers">` + 每篇一个 `<li class="paper">`，再把 `<a href="#publications">论文</a>` 加进顶栏导航。
   - 你的名字用 `<span class="me">` 包起来会加粗；共同一作在名字后面加 `*`（三篇里只有 MinerU2.5-Pro 有）。
   - `.venue-line` 写会议和年份；Spotlight / Oral 之类写成 `<span class="badge">Spotlight</span>`，同时给 `<li>` 加上 `is-highlight`，整张卡片会浅色高亮。
   - 配图：放到 `assets/papers/`（建议 16:10、宽 800px 左右），在 `.thumb` 里加一行 `<img src="assets/papers/xxx.png" alt="">`，图会盖住占位块；`.thumb-venue` 是左上角的会议角标。
