@@ -75,7 +75,7 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 - 论文一共三篇，2026-11-28 全部用 arXiv API 核过作者顺序和录用状态：
   - **MinerU2.5-Pro**（arXiv 2604.04771 v2）43 位作者，你第 9 位，前 12 位标同等贡献；NeurIPS 2026 **Spotlight**（OpenReview JfJ4tqahba）。
   - **SEEK-VAU**（arXiv 2611.04554）5 位作者，你第 2 位，无同等贡献；arXiv 注释写明 "Accepted at NeurIPS 2026 (main conference track)"（OpenReview UzdlnV0B2v）。
-  - **MinerU-Diffusion**（arXiv 2603.22458）6 位作者，你第 4 位；arXiv 上**没有录用注释**，所以页面上标的是「arXiv 预印本」。等录用了把 `.venue-line` 和 `.thumb-venue` 改成会议名就行。这篇是 11-28 用 arXiv API 查作者顺序时才发现的，之前每一版主页都漏了。
+  - **MinerU-Diffusion**（arXiv 2603.22458）6 位作者，你第 4 位；**ECCV 2026**——这条是你 2026-11-28 口头告诉我的，arXiv 上仍是 v1、没有录用注释，公开渠道也搜不到，所以页面上的 ECCV 2026 目前只有你本人作数据来源。建议去 arXiv 更新 comments 字段写上 "Accepted at ECCV 2026"，谷歌学术和 Semantic Scholar 会据此自动认领会议。这篇是 11-28 用 arXiv API 查作者顺序时才发现的，之前每一版主页都漏了。
   - 动态里 11-28 一度改成只说 MinerU2.5-Pro 的 Spotlight（当时论文栏撤掉了），现在论文栏回来了，这句没再动。
 - 本科那行原来写了「排名前 5%」，2026-11-28 按你的要求去掉了。
 - 实习经历：上海人工智能实验室，2025.12 – 至今，职位写的是「实习生」。2026-11-14 你说过不写实习，11-28 改成要写。
