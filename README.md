@@ -1,6 +1,6 @@
 # Zeng-Weijun.github.io
 
-个人主页，上线后的地址是 <https://zeng-weijun.github.io/>（GitHub Pages）。
+个人主页：<https://zeng-weijun.github.io/>（GitHub Pages，2026-11-28 上线）。
 
 手写静态页：没有构建步骤，也没有依赖，仓库里的文件就是线上的文件。
 
@@ -10,7 +10,7 @@ en.html               英文版（右上角 EN / 中文 按钮互相切换）
 style.css             全部样式（亮色/暗色、手机适配、中文排版）
 favicon.svg           浏览器标签页图标
 assets/portrait.jpg   头像（640×640 正方形，不含照片元数据）
-assets/cv.pdf         简历（目前是 2026-08-18 那份原版 PDF）
+assets/cv.pdf         简历（**在 .gitignore 里，没有上传**，见下）
 assets/papers/        论文配图（还没有；加图时新建这个目录）
 fonts/                自托管字体（只含拉丁字符）
 .nojekyll             关闭 Jekyll，文件原样发布
@@ -41,7 +41,11 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 
 页面上黄色高亮的是占位，`grep -n 'class="todo"' index.html en.html` 能列出全部位置；全部替换完，页面顶部的「草稿」提示会自动消失。
 
-- [ ] Google Scholar 链接（左栏）。OpenReview 个人页也可以照样加一行。
+- [ ] **Google Scholar 链接**（左栏）。档案要你本人登录 Google 账号创建，谷歌不会因为论文被录用就自动生成。建好后更新方式选「发邮件让我审核」，不要选自动更新——同名的人太多。
+- [ ] **ORCID**（比谷歌学术更值得先办：不用翻墙、不会被同名污染）。注册后链接也加到左栏，并写进 `<head>` 里 JSON-LD 的 `sameAs`。
+- [ ] **简历**：原版 `assets/cv.pdf` 含手机号 15527886718（微信同号）和 163 邮箱，2026-11-28 上线时决定不传，已写进 `.gitignore`。做好不含手机号的公开版后，删掉 `.gitignore` 里那一行，再把左栏的简历链接加回去：
+  `<li><a href="assets/cv.pdf"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>简历</a></li>`（英文页写 CV）。
+- [ ] 论文栏（见下文《怎么加内容》）。你一共三篇：MinerU2.5-Pro、MinerU-Diffusion（arXiv 2603.22458，第 4 作者）、SEEK-VAU。
 - [ ] 论文配图（可选，没有图时显示带论文简称的占位块，手机上自动隐藏）
 - [ ] 可选：`assets/cv.pdf` 现在是原版简历，里面有手机号。上线前要换成公开版的话，直接覆盖这个文件
 - [ ] 可选：做一张 1200×630 的链接预览图 `assets/og.png`，再加上 `og:image`
@@ -101,10 +105,15 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 
 字体文件放在仓库里，没有链接 Google Fonts，因为 `fonts.googleapis.com` 在大陆加载不了。字体只含拉丁字符，中文用系统字体（苹方、微软雅黑等）。
 
-## 上线
+## 发布
 
-1. 在 GitHub 新建**公开**仓库 `Zeng-Weijun.github.io`。免费账号的 Pages 只支持公开仓库。
-2. 提交时用已经绑定到账号的邮箱（比如 `199615918+Zeng-Weijun@users.noreply.github.com`），否则提交会记到别人名下。
-3. 把这个目录推到默认分支 `main`。
-4. 到仓库的 Settings → Pages，确认 Source 是 "Deploy from a branch"，分支 `main`，目录 `/ (root)`。
-5. 一两分钟后打开 <https://zeng-weijun.github.io/>。
+已经上线了，改完直接推就行，一两分钟后生效：
+
+```bash
+cd ~/Zeng-Weijun.github.io
+git add -A && git commit -m "..." && git push
+```
+
+提交邮箱已经配成 `199615918+Zeng-Weijun@users.noreply.github.com`（仓库级 `git config`）。别改成别的，否则提交会记到同名的陌生人账号上。
+
+Pages 配置：分支 `main`，目录 `/ (root)`，强制 HTTPS。
