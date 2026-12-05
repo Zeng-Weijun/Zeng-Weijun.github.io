@@ -297,12 +297,11 @@ html:lang(zh) .nav a { letter-spacing: 0.04em; }
   gap: 8px;
 }
 
-/* The language link sits beside the theme button and matches its frame. */
-.lang,
+/* 中文 | EN as one segmented control beside the theme button, same 32px frame.
+   The current language is filled in; the other half is a link to its page. */
+.lang-switch,
 .theme-toggle {
-  display: grid;
-  place-items: center;
-  min-width: 32px;
+  display: flex;
   height: 32px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -310,15 +309,31 @@ html:lang(zh) .nav a { letter-spacing: 0.04em; }
   color: var(--ink-2);
 }
 
+.lang-switch { overflow: hidden; }
+
 .lang {
-  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  padding: 0 9px;
   font: 600 11.5px/1 var(--f-mono);
   letter-spacing: 0.04em;
+  color: var(--ink-3);
 }
 
 .lang:lang(zh) { font-size: 12.5px; letter-spacing: 0; }
 
+.lang + .lang { border-left: 1px solid var(--line); }
+
+/* Filled = the page you are on. --ink/--bg swap in dark mode, so it follows. */
+.lang[aria-current] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
 .theme-toggle {
+  display: grid;
+  place-items: center;
   width: 32px;
   padding: 0;
   cursor: pointer;
@@ -327,11 +342,15 @@ html:lang(zh) .nav a { letter-spacing: 0.04em; }
 .theme-toggle[hidden] { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
-  .lang:hover,
+  .lang:not([aria-current]):hover {
+    color: var(--ink);
+    background: var(--surface);
+    text-decoration: none;
+  }
+
   .theme-toggle:hover {
     color: var(--ink);
     border-color: var(--ink-3);
-    text-decoration: none;
   }
 }
 
