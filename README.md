@@ -6,7 +6,7 @@
 
 ```
 index.html            中文版，默认首页
-en.html               英文版（右上角 EN / 中文 按钮互相切换）
+en.html               英文版（右上角 中文 | EN 两格开关，当前语言那格是实心的）
 style.css             全部样式（亮色/暗色、手机适配、中文排版）
 favicon.svg           浏览器标签页图标
 assets/portrait.jpg   头像（640×640 正方形，不含照片元数据）
@@ -30,6 +30,7 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 版式参照了几个常见的学术主页：Jon Barron 的论文卡片和重点论文高亮、AcadHomepage 的左侧个人信息栏、Xingyao Wang 的按钮式链接和 star 数。
 
 - 顶栏：名字、分区导航（滚动时高亮当前分区）、中英切换、亮/暗色切换。
+- 中英是两个真实页面，不是一页里中英并排：各有自己的网址可以单独发给别人，`<html lang>` 和 `hreflang` 也才对得上。切换按钮是一个两格开关（`.lang-switch` 里两个 `.lang`），当前语言那格带 `aria-current="page"`，样式上填成实心。两个页面里这两格的顺序要保持一致（中文在左、EN 在右），否则切换时按钮会跳位。
 - 左栏（手机上移到顶部）：头像、姓名、身份、研究方向标签、邮箱 / GitHub / 简历 / Google Scholar。
 - 右栏从上到下：关于我 → 动态 → 教育经历 → 实习经历 → 荣誉奖项 → 开源项目（最下面）。
 - **页面上没有论文栏**（2026-11-28 你最终决定不放）。样式（`.paper` / `.thumb` / `.badge`）还留在 `style.css` 里，要加回来见下文《怎么加内容》，三篇的完整信息见《内容来源和核实》。
@@ -42,6 +43,7 @@ cd ~/Zeng-Weijun.github.io && python3 -m http.server 8000 --bind 127.0.0.1
 
 页面上黄色高亮的是占位，`grep -n 'class="todo"' index.html en.html` 能列出全部位置；全部替换完，页面顶部的「草稿」提示会自动消失。
 
+- [ ] **GitHub 资料页的 Website 字段**（github.com/settings/profile）。仓库 About 里的链接 2026-12-05 已经用 API 设好了，但个人资料页那个要 `user` 权限：先 `gh auth refresh -h github.com -s user`，之后 `gh api -X PATCH /user -f blog='https://zeng-weijun.github.io/'`。同一个接口还能一起填 `name`、`location`、`twitter_username`（现在全是空的）。
 - [ ] **Google Scholar 链接**（左栏）。档案要你本人登录 Google 账号创建，谷歌不会因为论文被录用就自动生成。建好后更新方式选「发邮件让我审核」，不要选自动更新——同名的人太多。
 - [ ] **ORCID**（比谷歌学术更值得先办：不用翻墙、不会被同名污染）。注册后链接也加到左栏，并写进 `<head>` 里 JSON-LD 的 `sameAs`。
 - [ ] **简历**：原版 `assets/cv.pdf` 含手机号 15527886718（微信同号）和 163 邮箱，2026-11-28 上线时决定不传，已写进 `.gitignore`。做好不含手机号的公开版后，删掉 `.gitignore` 里那一行，再把左栏的简历链接加回去：
